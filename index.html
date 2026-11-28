@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Cyber GEC Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -236,8 +238,10 @@ footer p{color:#4a7a96;font-size:0.82rem}
   .nav-links button{padding:5px 8px;font-size:0.75rem}
 }
 </style>
+<link rel="stylesheet" href="site-theme.css">
+<script src="site-theme.js" defer data-site-root="./"></script>
 </head>
-<body>
+<body class="site-theme-page">
 
 <!-- ══════════════════════════ PAGE: HOME ══════════════════════════ -->
 <div class="page active" id="page-home">
@@ -249,8 +253,8 @@ footer p{color:#4a7a96;font-size:0.82rem}
       <a href="cgec_calendar/cgec_calendar.html">Calendar</a>
     </div>
     <div class="nav-right">
-    <a class="btn btn-ghost" href="https://cybergecclub.github.io/">Learning Resources</a>
-      <a class="btn btn-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&origin=lprLink&route=shorturl ">Sign Up</a>
+    <a class="btn btn-ghost" href="cyber-gec-python-course/cyber-gec-python-course/index.html">Learning Resources</a>
+      <a class="btn btn-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&amp;origin=lprLink&amp;route=shorturl">Sign Up</a>
     </div>
   </nav>
 
@@ -263,7 +267,7 @@ footer p{color:#4a7a96;font-size:0.82rem}
         <h1>Welcome to the<br><span>Cyber GEC Club!</span></h1>
         <p>A dynamic, purpose-driven community where cybersecurity, AI and technology converge — empowering members to develop real-world skills, drive innovation, and create meaningful impact.</p>
         <div class="cta-group">
-          <a href="https://gemini.google.com/app/c33be33687229155?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all#:~:text=https%3A%2F%2Fforms%2Ecloud%2Emicrosoft%2Fpages%2Fresponsepage%2Easpx%3Fid%3D4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs%5Fraqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u%26origin%3DlprLink%26route%3Dshorturl"><button class="btn btn-cta btn-hero" onclick="go('login')"><i class="fas fa-user-plus"></i> Join Initiative</button></a>
+          <a class="btn btn-cta btn-hero" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&amp;origin=lprLink&amp;route=shorturl"><i class="fas fa-user-plus"></i> Join Initiative</a>
           <button class="btn btn-ghost btn-hero" onclick="go('projects')"><i class="fas fa-calendar-alt"></i> View Portfolio</button>
         </div>
         <div class="stat-row">
@@ -344,11 +348,8 @@ footer p{color:#4a7a96;font-size:0.82rem}
   <footer>
     <h4>Follow us on social media:</h4>
     <div class="soc-row">
-      <a href="#" class="soc-link"><i class="fab fa-facebook-f"></i></a>
-      <a href="https://www.tiktok.com/@cgec.club?_r=1&_t=ZS-97ibZdBc4k1 " class="soc-link"><i class="fab fa-tiktok"></i></a>
-      <a href="#" class="soc-link"><i class="fab fa-youtube"></i></a>
-      <a href="#" class="soc-link"><i class="fab fa-linkedin-in"></i></a>
-      <a href="#" class="soc-link"><i class="fab fa-github"></i></a>
+      <a href="https://www.tiktok.com/@cgec.club?_r=1&amp;_t=ZS-97ibZdBc4k1" class="soc-link" aria-label="Cyber GEC Club on TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="https://github.com/CyberGecClub/cgec_club.github.io" class="soc-link" aria-label="Cyber GEC Club on GitHub"><i class="fab fa-github"></i></a>
     </div>
     <p>© 2026 Cyber GEC Club. All rights reserved.</p>
   </footer>
@@ -570,8 +571,12 @@ function buildTCards(arr){
   return arr.map(t=>`<div class="tcard"><div class="tcard-head"><div class="tcard-av">${t.av}</div><div><div class="tcard-name">${t.name}</div><div class="tcard-handle">${t.handle}</div></div></div><blockquote>${t.text}</blockquote></div>`).join('');
 }
 const dbl=TESTIMONIALS.concat(TESTIMONIALS);
-document.getElementById('mq1').innerHTML=buildTCards(dbl);
-document.getElementById('mq2').innerHTML=buildTCards([...dbl].reverse());
+const marqueeOne=document.getElementById('mq1');
+const marqueeTwo=document.getElementById('mq2');
+if(marqueeOne&&marqueeTwo){
+  marqueeOne.innerHTML=buildTCards(dbl);
+  marqueeTwo.innerHTML=buildTCards([...dbl].reverse());
+}
 
 // TERMINAL
 const termLines=[

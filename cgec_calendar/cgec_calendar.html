@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CGEC Club — Academic Calendar 2026–2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -253,8 +255,10 @@ header p{max-width:520px;margin:0 auto;color:var(--muted);font-size:.9rem;line-h
   .stats-bar{gap:1.5rem}
 }
 </style>
+<link rel="stylesheet" href="../site-theme.css">
+<script src="../site-theme.js" defer data-site-root="../"></script>
 </head>
-<body>
+<body class="site-theme-page">
 
 <nav>
   <a class="logo" href="../index.html"><i class="fas fa-terminal"></i> CGEC Club</a>
@@ -264,8 +268,8 @@ header p{max-width:520px;margin:0 auto;color:var(--muted);font-size:.9rem;line-h
     <a class="act" href="cgec_calendar.html">Calendar</a>
   </div>
   <div class="nav-right">
-    <a class="btn btn-ghost" href="https://cybergecclub.github.io/">Learning Resources</a>
-    <a class="btn btn-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&origin=lprLink&route=shorturl ">Sign Up</a>
+    <a class="btn btn-ghost" href="../cyber-gec-python-course/cyber-gec-python-course/index.html">Learning Resources</a>
+    <a class="btn btn-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&amp;origin=lprLink&amp;route=shorturl">Sign Up</a>
   </div>
 </nav>
 
@@ -282,7 +286,7 @@ header p{max-width:520px;margin:0 auto;color:var(--muted);font-size:.9rem;line-h
   <div class="stat"><div class="val">4</div><div class="lbl">Semesters</div></div>
 </div>
 
-<div class="semester-nav" id="semNav"></div>
+<div class="semester-nav" id="semNav" role="tablist" aria-label="Academic semesters"></div>
 
 <div class="main" id="main"></div>
 
@@ -305,7 +309,7 @@ const TC = {
   mixed:    {c:'#94a3b8', cg:'rgba(148,163,184,.08)'},
 };
 
-// Generate date: starting Sat July 5 2026, week number wi (0-based)
+// Generate dates from the Monday of the week containing July 5, 2026.
 function weekStart(wi) {
   // Mon before Sat July 5 2026 = June 29 2026
   const base = new Date(2026, 5, 29); // June 29
@@ -325,10 +329,10 @@ function satDate(wi){
 }
 function isCurrentWeek(wi){
   const mon = weekStart(wi);
-  const sat = new Date(mon); sat.setDate(mon.getDate()+6);
-  const today = new Date(2026,6,4); // July 4 2026 = today (Friday)
-  // Week 0: June 29 – July 5 → today is in this week
-  return today >= mon && today <= sat;
+  const nextMon = new Date(mon); nextMon.setDate(mon.getDate()+7);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  return today >= mon && today < nextMon;
 }
 
 // THE FULL 52-WEEK SCHEDULE
@@ -938,20 +942,40 @@ function pillHTML(track, phase){
 function buildCalendar(){
   const nav = document.getElementById('semNav');
   const main = document.getElementById('main');
+  const currentWeek = schedule.findIndex((_, wi) => isCurrentWeek(wi));
+  const currentSemester = semesters.findIndex(sem =>
+    currentWeek >= sem.weeks[0] && currentWeek <= sem.weeks[1]
+  );
+  const activeSemester = currentSemester < 0 ? 0 : currentSemester;
 
   semesters.forEach((sem, si) => {
     // Tab
     const btn = document.createElement('button');
-    btn.className = `sem-tab${si===0?' active':''}`;
+    btn.className = `sem-tab${si===activeSemester?' active':''}`;
     btn.id = `semtab-${sem.id}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', `sem-${sem.id}`);
+    btn.setAttribute('aria-selected', String(si === activeSemester));
+    btn.tabIndex = si === activeSemester ? 0 : -1;
     btn.innerHTML = `${sem.label} <span style="color:var(--muted);font-size:.65rem">· ${sem.subtitle}</span>`;
     btn.onclick = () => activateSem(sem.id);
+    btn.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const nextIndex = (si + direction + semesters.length) % semesters.length;
+      const nextTab = document.getElementById(`semtab-${semesters[nextIndex].id}`);
+      activateSem(semesters[nextIndex].id);
+      nextTab.focus();
+    });
     nav.appendChild(btn);
 
     // Block
     const block = document.createElement('div');
-    block.className = `semester${si===0?' active':''}`;
+    block.className = `semester${si===activeSemester?' active':''}`;
     block.id = `sem-${sem.id}`;
+    block.setAttribute('role', 'tabpanel');
+    block.setAttribute('aria-labelledby', btn.id);
 
     block.innerHTML = `
       <div style="padding:2rem 0 1.5rem">
@@ -997,7 +1021,7 @@ function buildCalendar(){
         </div>` : '';
 
       card.innerHTML = `
-        <div class="week-header" onclick="toggleWeek(${wi})">
+        <div class="week-header" role="button" tabindex="0" aria-expanded="${isCurrent?'true':'false'}" onclick="toggleWeek(${wi})">
           <div class="week-num">Week ${wi+1}</div>
           <div class="week-title-wrap">
             <div class="week-date">${fmtRange(wi)}</div>
@@ -1015,6 +1039,13 @@ function buildCalendar(){
           ${milHTML}
         </div>
       `;
+      const weekHeader = card.querySelector('.week-header');
+      weekHeader.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleWeek(wi);
+        }
+      });
 
       block.appendChild(card);
     }
@@ -1024,16 +1055,24 @@ function buildCalendar(){
 }
 
 function activateSem(id){
-  document.querySelectorAll('.sem-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sem-tab').forEach(t=>{
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+    t.tabIndex = -1;
+  });
   document.querySelectorAll('.semester').forEach(s=>s.classList.remove('active'));
-  document.getElementById(`semtab-${id}`).classList.add('active');
+  const activeTab = document.getElementById(`semtab-${id}`);
+  activeTab.classList.add('active');
+  activeTab.setAttribute('aria-selected', 'true');
+  activeTab.tabIndex = 0;
   document.getElementById(`sem-${id}`).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function toggleWeek(wi){
   const card = document.getElementById(`week-${wi}`);
-  card.classList.toggle('open');
+  const isOpen = card.classList.toggle('open');
+  card.querySelector('.week-header').setAttribute('aria-expanded', String(isOpen));
 }
 
 buildCalendar();

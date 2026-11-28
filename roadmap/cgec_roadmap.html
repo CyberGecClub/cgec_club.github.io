@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CGEC Club — Learning Roadmaps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
@@ -288,6 +290,7 @@ header p{
   width:18px;height:18px;
   border-radius:50%;
   border:1.5px solid var(--border);
+  padding:0;background:transparent;
   flex-shrink:0;
   cursor:pointer;
   display:flex;align-items:center;justify-content:center;
@@ -361,8 +364,10 @@ header p{
   .phase-body{padding-left:2.5rem}
 }
 </style>
+<link rel="stylesheet" href="../site-theme.css">
+<script src="../site-theme.js" defer data-site-root="../"></script>
 </head>
-<body>
+<body class="site-theme-page">
 
 <nav>
   <a class="logo" href="../index.html"><i class="fas fa-terminal"></i> CYBER GEC</a>
@@ -372,19 +377,19 @@ header p{
     <a href="../cgec_calendar/cgec_calendar.html">Calendar</a>
   </div>
   <div class="nav-right">
-    <a class="btn btn-ghost" href="https://cybergecclub.github.io/">Learning Resources</a>
-    <a class="btn btn-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&origin=lprLink&route=shorturl ">Register</a>
+    <a class="btn btn-ghost" href="../cyber-gec-python-course/cyber-gec-python-course/index.html">Learning Resources</a>
+    <a class="btn btn-cta" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=4UqAQunSt0Cko0WBEjQpixhELjPzO7NHrs_raqx5rINUMVJQWkpKU1VDRzZJUkY5WFc5QTZHS1dMUC4u&amp;origin=lprLink&amp;route=shorturl">Register</a>
   </div>
 </nav>
 
 <header>
   <div class="header-eyebrow">CGEC Club · 2026</div>
   <h1>Learning<br><span class="slash">//</span> Roadmaps</h1>
-  <p>Pick a track, follow the phases, check off skills as you go. Your progress is saved in this session.</p>
+  <p>Pick a track, follow the phases, check off skills as you go. Progress is saved in this browser on this device.</p>
 </header>
 
 <!-- TRACK TABS -->
-<div class="track-grid" id="trackGrid"></div>
+<div class="track-grid" id="trackGrid" role="tablist" aria-label="Learning tracks"></div>
 
 <!-- ROADMAP AREA -->
 <div class="roadmap-area" id="roadmapArea"></div>
@@ -988,13 +993,19 @@ const tracks = [
 const progress = {};
 
 function saveProgress(){
-  try{ localStorage.setItem('cgec_progress', JSON.stringify(progress)); }catch(e){}
+  try{
+    localStorage.setItem('cgec_progress', JSON.stringify(progress));
+  }catch(error){
+    console.warn('Roadmap progress could not be saved to browser storage.', error);
+  }
 }
 function loadProgress(){
   try{
     const d = localStorage.getItem('cgec_progress');
     if(d) Object.assign(progress, JSON.parse(d));
-  }catch(e){}
+  }catch(error){
+    console.warn('Roadmap progress could not be loaded from browser storage.', error);
+  }
 }
 loadProgress();
 
@@ -1007,14 +1018,32 @@ function buildUI(){
     const btn = document.createElement('button');
     btn.className = `track-tab ${t.cls}`;
     btn.id = `tab-${t.id}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', `panel-${t.id}`);
+    btn.setAttribute('aria-selected', 'false');
+    btn.tabIndex = -1;
     btn.innerHTML = `<span class="tab-dot"></span><span class="tab-label">${t.label}</span>`;
     btn.onclick = () => activateTrack(t.id);
+    btn.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = ti;
+      if (event.key === 'ArrowLeft') nextIndex = (ti - 1 + tracks.length) % tracks.length;
+      if (event.key === 'ArrowRight') nextIndex = (ti + 1) % tracks.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tracks.length - 1;
+      const nextTab = document.getElementById(`tab-${tracks[nextIndex].id}`);
+      activateTrack(tracks[nextIndex].id);
+      nextTab.focus();
+    });
     grid.appendChild(btn);
 
     // Panel
     const panel = document.createElement('div');
     panel.className = `track-panel ${t.cls}`;
     panel.id = `panel-${t.id}`;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', btn.id);
 
     // Header
     const hdr = document.createElement('div');
@@ -1053,7 +1082,16 @@ function buildUI(){
 
       const phHdr = document.createElement('div');
       phHdr.className = 'phase-header';
+      phHdr.setAttribute('role', 'button');
+      phHdr.tabIndex = 0;
+      phHdr.setAttribute('aria-expanded', 'false');
       phHdr.onclick = () => togglePhase(t.id, pi);
+      phHdr.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          togglePhase(t.id, pi);
+        }
+      });
       phHdr.innerHTML = `
         <div class="phase-num">${String(pi+1).padStart(2,'0')}</div>
         <div class="phase-title">${ph.title}</div>
@@ -1074,7 +1112,7 @@ function buildUI(){
         item.className = `skill-item${progress[key] ? ' done' : ''}`;
         item.id = `skill-${key}`;
         item.innerHTML = `
-          <div class="skill-check"></div>
+          <button class="skill-check" type="button" aria-label="Mark ${sk.name} complete" aria-pressed="${Boolean(progress[key])}"></button>
           <span class="skill-name">${sk.name}</span>
           <span class="skill-tag">${sk.tag}</span>
         `;
@@ -1082,6 +1120,7 @@ function buildUI(){
           e.stopPropagation();
           progress[key] = !progress[key];
           item.classList.toggle('done', progress[key]);
+          item.querySelector('.skill-check').setAttribute('aria-pressed', String(progress[key]));
           saveProgress();
           updateProgress(t);
         };
@@ -1119,20 +1158,29 @@ function buildUI(){
 }
 
 function activateTrack(id){
-  document.querySelectorAll('.track-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.track-tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+    t.tabIndex = -1;
+  });
   document.querySelectorAll('.track-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById(`tab-${id}`).classList.add('active');
+  const activeTab = document.getElementById(`tab-${id}`);
+  activeTab.classList.add('active');
+  activeTab.setAttribute('aria-selected', 'true');
+  activeTab.tabIndex = 0;
   document.getElementById(`panel-${id}`).classList.add('active');
   // Open first phase by default
   const firstPhase = document.getElementById(`phase-${id}-0`);
   if(firstPhase && !firstPhase.classList.contains('open')){
     firstPhase.classList.add('open');
+    firstPhase.querySelector('.phase-header').setAttribute('aria-expanded', 'true');
   }
 }
 
 function togglePhase(tid, pi){
   const el = document.getElementById(`phase-${tid}-${pi}`);
-  el.classList.toggle('open');
+  const isOpen = el.classList.toggle('open');
+  el.querySelector('.phase-header').setAttribute('aria-expanded', String(isOpen));
 }
 
 function updateProgress(t){
