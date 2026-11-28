@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A friendly beginner course in Python for cybersecurity by Cyber GEC Club.">
+  <meta name="theme-color" content="#14213d">
+  <title>Python for Cybersecurity | Cyber GEC Club</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lesson</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">CG</span><div><strong>Cyber GEC Club</strong><small>Python for Cybersecurity</small></div></div>
+    <div class="top-actions">
+      <span id="runtime-status" class="status" role="status">Python is loading…</span>
+      <button id="theme-toggle" class="button button-quiet" type="button" aria-pressed="false">Use dark mode</button>
+      <button id="menu-toggle" class="button button-quiet mobile-only" type="button" aria-expanded="false" aria-controls="sidebar">Lessons</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Course navigation">
+      <div class="side-heading"><span>YOUR COURSE</span><strong id="progress-label">0% complete</strong></div>
+      <div class="progress-track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+      <nav id="lesson-nav" aria-label="Lessons"><p class="muted">Loading lessons…</p></nav>
+      <button id="glossary-link" class="nav-link glossary-link" type="button">📘 Glossary</button>
+      <div class="side-note"><strong>Learn safely</strong><p>Use only your own device, sample data, and systems where you have permission.</p></div>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <div class="notice" role="note"><strong>Responsible use:</strong> These activities are for learning and defence. Do not test systems without permission. Browser exercises use sample data only.</div>
+      <section id="content" aria-live="polite"><p>Loading your course…</p></section>
+    </main>
+  </div>
+  <footer class="footer">Made for learners at GEC Brazzaville · Learn slowly. Practise safely. Help each other.</footer>
+</body>
+</html>

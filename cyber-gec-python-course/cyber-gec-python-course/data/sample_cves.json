@@ -1,0 +1,10 @@
+{
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-3094",
+        "severity": "HIGH"
+      }
+    }
+  ]
+}

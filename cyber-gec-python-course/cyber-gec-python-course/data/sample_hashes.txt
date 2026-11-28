@@ -1,0 +1,2 @@
+Cyber GEC Club sample file.
+Use this file to practise SHA-256 hashes.

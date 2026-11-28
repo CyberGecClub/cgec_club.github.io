@@ -1,0 +1,1002 @@
+{
+  "courseTitle": "Python for Cybersecurity",
+  "lessons": [
+    {
+      "id": "setup",
+      "group": "Start here",
+      "title": "Session 0 — Set up your safe lab",
+      "duration": "35 minutes",
+      "objectives": [
+        "Check that Python is available.",
+        "Create and activate a private Python workspace.",
+        "Install the requests package.",
+        "Start Git tracking for your course folder."
+      ],
+      "analogy": "A lab setup is like preparing a desk before a science experiment. You check your tools, make a clean space, and keep your work together.",
+      "explanation": "Linux is an operating system, like Windows. WSL lets Windows run a Linux environment. A terminal is a text window where you give the computer commands.",
+      "steps": [
+        {
+          "title": "Check Python",
+          "body": "Open your terminal. Type `python3 --version` and press Enter. This asks Python to print its version. If you see a version such as Python 3.11, Python is ready."
+        },
+        {
+          "title": "Create a project folder",
+          "body": "Type `mkdir cyber-gec-lab` then `cd cyber-gec-lab`. `mkdir` makes a folder. `cd` moves into that folder."
+        },
+        {
+          "title": "Create a virtual environment",
+          "body": "Type `python3 -m venv .venv`. This creates a private Python workspace named `.venv`. Activate it with `source .venv/bin/activate`. Your prompt may now show `(.venv)`."
+        },
+        {
+          "title": "Install requests",
+          "body": "Type `python -m pip install requests`. `pip` is Python's package installer. `requests` helps a Python program talk to web services. This step needs internet access."
+        },
+        {
+          "title": "Start Git",
+          "body": "Type `git init`. Git records changes to your project. If Git is not installed, ask your instructor to help install it before continuing."
+        }
+      ],
+      "task": "In your terminal, run the setup commands in order. Then confirm the environment is active and requests is installed with `python -m pip show requests`.",
+      "starterCode": "# TODO: print a friendly setup check\nprint(\"Cyber GEC lab is ready\")",
+      "solution": "print(\"Cyber GEC lab is ready\")",
+      "expectedOutput": "Cyber GEC lab is ready",
+      "hints": [
+        "Look at the line that starts with print.",
+        "Text must be inside quotation marks.",
+        "Use print(\"Cyber GEC lab is ready\")."
+      ],
+      "commonMistakes": [
+        "If `python3` is not found, Python may not be installed or may have a different command name.",
+        "If activation says the file is missing, check that you created `.venv` in this folder.",
+        "If pip cannot connect, check your internet connection and try again."
+      ],
+      "exercises": [
+        {
+          "level": "Easy",
+          "title": "Print a ready message",
+          "prompt": "Print the words Cyber GEC lab is ready.",
+          "starterCode": "# TODO: print the message\n",
+          "solution": "print(\"Cyber GEC lab is ready\")",
+          "expectedOutput": "Cyber GEC lab is ready",
+          "hints": [
+            "Use print().",
+            "Put the message inside quotes.",
+            "print(\"Cyber GEC lab is ready\")"
+          ],
+          "checks": [
+            "Cyber GEC lab is ready"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Show the Python class",
+          "prompt": "Create a variable named club and print it.",
+          "starterCode": "# TODO: store the club name\nclub = \"\"\n# TODO: print the variable\n",
+          "solution": "club = \"Cyber GEC Club\"\nprint(club)",
+          "expectedOutput": "Cyber GEC Club",
+          "hints": [
+            "A variable stores a value.",
+            "Put the club name between quotes.",
+            "club = \"Cyber GEC Club\" then print(club)."
+          ],
+          "checks": [
+            "Cyber GEC Club"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What does `python3 -m venv .venv` create?",
+          "options": [
+            "A private Python workspace",
+            "A network firewall",
+            "A web page"
+          ],
+          "answer": 0,
+          "why": "A virtual environment keeps project packages separate from other Python projects."
+        },
+        {
+          "q": "What does `git init` do?",
+          "options": [
+            "Deletes Python",
+            "Starts Git tracking in the folder",
+            "Connects to Wi-Fi"
+          ],
+          "answer": 1,
+          "why": "Git helps you record and review changes to your files."
+        }
+      ],
+      "glossary": [
+        [
+          "Terminal",
+          "A text window where you type commands."
+        ],
+        [
+          "Virtual environment",
+          "A private Python workspace for one project."
+        ],
+        [
+          "Package",
+          "Extra code that you can install and use."
+        ],
+        [
+          "Git",
+          "A tool that records changes to files."
+        ],
+        [
+          "WSL",
+          "A Windows feature that runs a Linux environment."
+        ]
+      ],
+      "resources": [
+        [
+          "Python installation guide",
+          "https://www.python.org/downloads/"
+        ],
+        [
+          "Ubuntu command line for beginners",
+          "https://ubuntu.com/tutorials/command-line-for-beginners"
+        ],
+        [
+          "Git book",
+          "https://git-scm.com/book/en/v2"
+        ]
+      ],
+      "defensiveUse": "Security teams prepare clean, repeatable workspaces so their tools and results are easier to manage."
+    },
+    {
+      "id": "basics",
+      "group": "Python foundations",
+      "title": "Lesson 1 — Python basics for security",
+      "duration": "40 minutes",
+      "objectives": [
+        "Print messages and store values.",
+        "Use strings, lists, and dictionaries.",
+        "Make decisions with if statements.",
+        "Repeat checks with for loops.",
+        "Write a small reusable function."
+      ],
+      "analogy": "Python is like a set of clear instructions for a helper. You give the helper facts, ask it to make a choice, and repeat a task when needed.",
+      "explanation": "A variable is a named place to store information. A list holds several items. A dictionary stores labelled information, like a contact card. An if statement makes a choice. A loop repeats work. A function is a named set of steps you can reuse.",
+      "steps": [
+        {
+          "title": "Print and variables",
+          "body": "`print()` shows information. A variable gives a value a name. Example: `failed = 3` stores the number 3."
+        },
+        {
+          "title": "Strings and lists",
+          "body": "A string is text inside quotes. A list keeps several values in order. Example: `ips = [\"203.0.113.8\", \"198.51.100.4\"]`."
+        },
+        {
+          "title": "Dictionaries",
+          "body": "A dictionary connects labels to values. Example: `event = {\"ip\": \"203.0.113.8\", \"failed\": 4}`."
+        },
+        {
+          "title": "Make a decision",
+          "body": "An `if` statement runs code only when a test is true. Example: if failures are 5 or more, print a warning."
+        },
+        {
+          "title": "Repeat and reuse",
+          "body": "A `for` loop checks each item in a list. A function gives a task a name so you can use it again."
+        }
+      ],
+      "task": "Complete the exercises in order. Each one uses fictional IP addresses reserved for documentation examples.",
+      "starterCode": "# A small list of safe example IP addresses\nips = [\"203.0.113.8\", \"198.51.100.4\"]\n# TODO: print each address\nfor ip in ips:\n    print(ip)",
+      "solution": "ips = [\"203.0.113.8\", \"198.51.100.4\"]\nfor ip in ips:\n    print(ip)",
+      "expectedOutput": "203.0.113.8\n198.51.100.4",
+      "hints": [
+        "A list uses square brackets.",
+        "A for loop uses `for item in list:`.",
+        "Remember to indent the print line under the loop."
+      ],
+      "commonMistakes": [
+        "Indent the lines inside an if statement, loop, or function by four spaces.",
+        "Text needs matching quotation marks.",
+        "Use `==` to compare two values. A single `=` stores a value."
+      ],
+      "exercises": [
+        {
+          "level": "Easy",
+          "title": "Print an IP address",
+          "prompt": "Print the safe example address 203.0.113.7.",
+          "starterCode": "# TODO: print the example address\n",
+          "solution": "print(\"203.0.113.7\")",
+          "expectedOutput": "203.0.113.7",
+          "hints": [
+            "Use print().",
+            "The address is text, so use quotes.",
+            "print(\"203.0.113.7\")"
+          ],
+          "checks": [
+            "203.0.113.7"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Count failed logins",
+          "prompt": "The list contains three failed login events. Print the number 3 using len().",
+          "starterCode": "failed_events = [\"bad password\", \"bad password\", \"bad password\"]\n# TODO: print how many events are in the list\n",
+          "solution": "failed_events = [\"bad password\", \"bad password\", \"bad password\"]\nprint(len(failed_events))",
+          "expectedOutput": "3",
+          "hints": [
+            "len() counts items in a list.",
+            "Put the list name inside len().",
+            "print(len(failed_events))"
+          ],
+          "checks": [
+            "3"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Flag many failures",
+          "prompt": "Use an if statement. If failures is 5 or more, print ALERT. Otherwise print OK.",
+          "starterCode": "failures = 6\n# TODO: write the if and else checks\n",
+          "solution": "failures = 6\nif failures >= 5:\n    print(\"ALERT\")\nelse:\n    print(\"OK\")",
+          "expectedOutput": "ALERT",
+          "hints": [
+            "The comparison is `>=`.",
+            "Put print lines inside each branch with indentation.",
+            "if failures >= 5: then print ALERT; else: print OK."
+          ],
+          "checks": [
+            "ALERT"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which symbol stores a value in a variable?",
+          "options": [
+            "=",
+            "==",
+            ">"
+          ],
+          "answer": 0,
+          "why": "One equals sign assigns a value. Two equals signs compare values."
+        },
+        {
+          "q": "What is a list useful for?",
+          "options": [
+            "Holding several items",
+            "Changing the computer password",
+            "Opening a network port"
+          ],
+          "answer": 0,
+          "why": "A list keeps several values together in order."
+        },
+        {
+          "q": "Why do we indent code inside a loop?",
+          "options": [
+            "To show which lines belong to the loop",
+            "To make the computer faster",
+            "To hide the code"
+          ],
+          "answer": 0,
+          "why": "Indentation shows Python which instructions repeat."
+        }
+      ],
+      "glossary": [
+        [
+          "Variable",
+          "A named place to store a value."
+        ],
+        [
+          "String",
+          "Text stored between quotation marks."
+        ],
+        [
+          "List",
+          "An ordered group of values."
+        ],
+        [
+          "Dictionary",
+          "A group of labelled key and value pairs."
+        ],
+        [
+          "Condition",
+          "A test that is true or false."
+        ],
+        [
+          "Loop",
+          "Code that repeats instructions."
+        ],
+        [
+          "Function",
+          "A named group of instructions that can be reused."
+        ]
+      ],
+      "resources": [
+        [
+          "Python Tutorial",
+          "https://docs.python.org/3/tutorial/"
+        ],
+        [
+          "Automate the Boring Stuff with Python",
+          "https://automatetheboringstuff.com/"
+        ],
+        [
+          "Real Python",
+          "https://realpython.com/"
+        ],
+        [
+          "picoCTF",
+          "https://picoctf.org/"
+        ]
+      ],
+      "defensiveUse": "Defenders use basic Python to review lists of addresses, count events, and apply simple alert rules."
+    },
+    {
+      "id": "automation",
+      "group": "Python for defence",
+      "title": "Lesson 2 — Automation and file integrity",
+      "duration": "45 minutes",
+      "objectives": [
+        "Read a text file with pathlib.",
+        "Create a SHA-256 file hash with hashlib.",
+        "Understand safe subprocess argument lists.",
+        "Use argparse to accept a file path."
+      ],
+      "analogy": "A hash is like a fingerprint for a file. If the file changes, its fingerprint usually changes too. Automation is like asking a careful assistant to repeat a checklist for every file.",
+      "explanation": "A file path tells Python where a file is. `pathlib` works with paths. `hashlib` calculates a hash. `subprocess` can start another local program. Pass command parts as a list and do not use `shell=True`; this avoids asking a command shell to interpret text and reduces command-injection risk. `argparse` reads options typed after a script name.",
+      "steps": [
+        {
+          "title": "Read a file",
+          "body": "Analogy: opening a text file is like opening a notebook and reading its lines. `Path(\"notes.txt\").read_text()` reads the file contents."
+        },
+        {
+          "title": "Make a fingerprint",
+          "body": "`hashlib.sha256(data).hexdigest()` makes a SHA-256 hash string. SHA-256 is a hash method, not encryption. A hash is designed to be one-way."
+        },
+        {
+          "title": "Run a local command safely",
+          "body": "Use `subprocess.run([\"python\", \"--version\"], check=True, capture_output=True, text=True)`. The list keeps the program name and its arguments separate. Do not use `shell=True` for this course."
+        },
+        {
+          "title": "Read command-line options",
+          "body": "`argparse` lets a person provide a file name after the script name. The full file hasher uses it so students can check different files."
+        }
+      ],
+      "task": "Use the embedded sample text. Calculate its SHA-256 hash. The full local version is in `scripts/file_hasher.py`.",
+      "starterCode": "import hashlib\nsample = \"Cyber GEC sample file\\n\"\n# TODO: encode the text as bytes\n# TODO: calculate a SHA-256 hash\n",
+      "solution": "import hashlib\nsample = \"Cyber GEC sample file\\n\"\ndata = sample.encode(\"utf-8\")\ndigest = hashlib.sha256(data).hexdigest()\nprint(digest)",
+      "expectedOutput": "A 64-character hexadecimal SHA-256 value.",
+      "hints": [
+        "Hash functions work with bytes, not normal text.",
+        "Use `.encode(\"utf-8\")` to make bytes.",
+        "Use hashlib.sha256(data).hexdigest() and print the result."
+      ],
+      "commonMistakes": [
+        "A file path must point to a file that exists.",
+        "Use `.encode(\"utf-8\")` before hashing text.",
+        "Do not put a whole command into one string for subprocess. Use a list of arguments and avoid `shell=True`."
+      ],
+      "exercises": [
+        {
+          "level": "Easy",
+          "title": "Hash a sample string",
+          "prompt": "Complete the code to print the SHA-256 hash of the sample text.",
+          "starterCode": "import hashlib\nsample = \"Cyber GEC sample file\\n\"\n# TODO: encode sample\n# TODO: calculate and print the hash\n",
+          "solution": "import hashlib\nsample = \"Cyber GEC sample file\\n\"\ndata = sample.encode(\"utf-8\")\nprint(hashlib.sha256(data).hexdigest())",
+          "expectedOutput": "A 64-character hexadecimal hash.",
+          "hints": [
+            "Text becomes bytes with encode().",
+            "Use hashlib.sha256(data).",
+            "Finish with hexdigest() and print()."
+          ],
+          "checks": [
+            ""
+          ],
+          "validation": "sha256"
+        },
+        {
+          "level": "Medium",
+          "title": "Check whether a file changed",
+          "prompt": "Compare two hash strings. Print SAME when they match, and CHANGED when they do not.",
+          "starterCode": "saved_hash = \"abc123\"\ncurrent_hash = \"abc123\"\n# TODO: compare the two values\n",
+          "solution": "saved_hash = \"abc123\"\ncurrent_hash = \"abc123\"\nif saved_hash == current_hash:\n    print(\"SAME\")\nelse:\n    print(\"CHANGED\")",
+          "expectedOutput": "SAME",
+          "hints": [
+            "Use == to compare.",
+            "The matching case should print SAME.",
+            "Add an else branch for CHANGED."
+          ],
+          "checks": [
+            "SAME"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Keep command parts separate",
+          "prompt": "Create a list with the program name python3 and the argument --version. Print the list. This models the safe argument format; the browser does not launch operating-system commands.",
+          "starterCode": "# TODO: make a list with the program and its argument\n# TODO: print the list\n",
+          "solution": "command = [\"python3\", \"--version\"]\nprint(command)",
+          "expectedOutput": "['python3', '--version']",
+          "hints": [
+            "A list uses square brackets.",
+            "Put each command part in its own quoted string.",
+            "command = [\"python3\", \"--version\"] then print(command)."
+          ],
+          "checks": [
+            "['python3', '--version']"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is a file hash like?",
+          "options": [
+            "A file fingerprint",
+            "A file password",
+            "A file name"
+          ],
+          "answer": 0,
+          "why": "A hash is a short fingerprint calculated from file contents."
+        },
+        {
+          "q": "Why pass subprocess arguments as a list?",
+          "options": [
+            "It keeps the program and arguments separate",
+            "It makes all commands secret",
+            "It turns off Python"
+          ],
+          "answer": 0,
+          "why": "A list avoids asking a shell to interpret one combined command string."
+        },
+        {
+          "q": "Does SHA-256 encrypt a file so it can be unlocked later?",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "why": "A hash is one-way. It is used to compare content, not to recover the original."
+        }
+      ],
+      "glossary": [
+        [
+          "Path",
+          "The location of a file or folder."
+        ],
+        [
+          "Hash",
+          "A fixed-length fingerprint calculated from data."
+        ],
+        [
+          "SHA-256",
+          "A common method for calculating a cryptographic hash."
+        ],
+        [
+          "Subprocess",
+          "A Python tool for starting another program."
+        ],
+        [
+          "Argument",
+          "A value passed to a program when it starts."
+        ],
+        [
+          "Argparse",
+          "A Python library for reading command-line options."
+        ]
+      ],
+      "resources": [
+        [
+          "pathlib documentation",
+          "https://docs.python.org/3/library/pathlib.html"
+        ],
+        [
+          "hashlib documentation",
+          "https://docs.python.org/3/library/hashlib.html"
+        ],
+        [
+          "subprocess documentation",
+          "https://docs.python.org/3/library/subprocess.html"
+        ],
+        [
+          "argparse tutorial",
+          "https://docs.python.org/3/howto/argparse.html"
+        ]
+      ],
+      "defensiveUse": "Defenders automate file checks to notice unexpected changes to important files."
+    },
+    {
+      "id": "apis",
+      "group": "Python for defence",
+      "title": "Lesson 3 — APIs and CVE lookup",
+      "duration": "45 minutes",
+      "objectives": [
+        "Explain an API using a simple analogy.",
+        "Read a small JSON object.",
+        "Understand requests, timeouts, and HTTP errors.",
+        "Recognise rate limits and protect API keys.",
+        "Use the NIST NVD API in a local script."
+      ],
+      "analogy": "An API is like a restaurant waiter. You tell the waiter what you need, the waiter takes your request to the kitchen, and brings back an answer. You do not walk into the kitchen yourself.",
+      "explanation": "An API is a defined way for programs to ask other programs for information. JSON is a text format for labelled data. `requests` sends web requests. A timeout prevents a program from waiting forever. `raise_for_status()` reports an unsuccessful HTTP response. A rate limit is a rule about how often you may ask. An environment variable stores settings outside the code.",
+      "steps": [
+        {
+          "title": "Read JSON",
+          "body": "JSON looks like a Python dictionary: `{\"id\": \"CVE-2024-0001\", \"severity\": \"HIGH\"}`. It carries data between programs."
+        },
+        {
+          "title": "Understand a request",
+          "body": "A GET request asks a service for information. In the full script, `requests.get(url, timeout=15)` waits up to 15 seconds for a response."
+        },
+        {
+          "title": "Check the response",
+          "body": "Call `response.raise_for_status()` before reading the data. If the server returns an error status, Python raises a clear exception."
+        },
+        {
+          "title": "Be polite to the service",
+          "body": "Do not send repeated requests quickly. NVD may limit request rates. Use a timeout, handle errors, and follow the current NVD API rules."
+        },
+        {
+          "title": "Keep keys out of code",
+          "body": "If an API needs a key, read it from an environment variable such as `NVD_API_KEY`. Never paste a private key into a public GitHub repository. The public browser exercise uses a fake response and makes no network call."
+        }
+      ],
+      "task": "Read the simulated CVE response and print its identifier and severity. The local script requests a real CVE from NIST NVD.",
+      "starterCode": "# A simulated API response. No network request is made.\nresponse_data = {\"vulnerabilities\": [{\"cve\": {\"id\": \"CVE-2024-3094\", \"severity\": \"HIGH\"}}]}\n# TODO: get the first vulnerability\n# TODO: print the CVE ID\n# TODO: print the severity\n",
+      "solution": "response_data = {\"vulnerabilities\": [{\"cve\": {\"id\": \"CVE-2024-3094\", \"severity\": \"HIGH\"}}]}\nitem = response_data[\"vulnerabilities\"][0][\"cve\"]\nprint(item[\"id\"])\nprint(item[\"severity\"])",
+      "expectedOutput": "CVE-2024-3094\nHIGH",
+      "hints": [
+        "The vulnerabilities value is a list.",
+        "Choose its first item with [0].",
+        "Read the cve dictionary, then its id and severity values."
+      ],
+      "commonMistakes": [
+        "JSON keys are case-sensitive. `id` and `ID` are different.",
+        "A web request can fail. Use a timeout and handle request errors.",
+        "Do not send requests in a tight loop. Respect the service's rate limits."
+      ],
+      "exercises": [
+        {
+          "level": "Easy",
+          "title": "Read a JSON value",
+          "prompt": "Print the CVE identifier from the sample response.",
+          "starterCode": "data = {\"cve\": {\"id\": \"CVE-2024-3094\"}}\n# TODO: print the id\n",
+          "solution": "data = {\"cve\": {\"id\": \"CVE-2024-3094\"}}\nprint(data[\"cve\"][\"id\"])",
+          "expectedOutput": "CVE-2024-3094",
+          "hints": [
+            "Start with data[\"cve\"].",
+            "The next key is id.",
+            "print(data[\"cve\"][\"id\"])"
+          ],
+          "checks": [
+            "CVE-2024-3094"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Read severity",
+          "prompt": "Print the severity from the simulated response.",
+          "starterCode": "data = {\"severity\": \"HIGH\"}\n# TODO: print the severity\n",
+          "solution": "data = {\"severity\": \"HIGH\"}\nprint(data[\"severity\"])",
+          "expectedOutput": "HIGH",
+          "hints": [
+            "The dictionary has a key called severity.",
+            "Use square brackets with the key name.",
+            "print(data[\"severity\"])"
+          ],
+          "checks": [
+            "HIGH"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Handle a missing field",
+          "prompt": "Use get() to read the optional vendor field. Print Unknown if it is missing.",
+          "starterCode": "data = {\"id\": \"CVE-2024-0001\"}\n# TODO: print vendor or Unknown\n",
+          "solution": "data = {\"id\": \"CVE-2024-0001\"}\nprint(data.get(\"vendor\", \"Unknown\"))",
+          "expectedOutput": "Unknown",
+          "hints": [
+            "Dictionary get() can use a fallback value.",
+            "The fallback text is Unknown.",
+            "print(data.get(\"vendor\", \"Unknown\"))"
+          ],
+          "checks": [
+            "Unknown"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is an API like in our example?",
+          "options": [
+            "A restaurant waiter",
+            "A hard drive",
+            "A computer screen"
+          ],
+          "answer": 0,
+          "why": "An API carries a request to a service and brings back a response."
+        },
+        {
+          "q": "Why use a timeout with requests?",
+          "options": [
+            "To avoid waiting forever",
+            "To make a password",
+            "To hide the URL"
+          ],
+          "answer": 0,
+          "why": "A timeout limits how long the program waits for a reply."
+        },
+        {
+          "q": "Where should a private API key be stored?",
+          "options": [
+            "In a public source-code file",
+            "In an environment variable or secret store",
+            "In a screenshot"
+          ],
+          "answer": 1,
+          "why": "Keeping keys outside code reduces the chance of publishing them by mistake."
+        }
+      ],
+      "glossary": [
+        [
+          "API",
+          "A set of rules that lets programs communicate."
+        ],
+        [
+          "JSON",
+          "A text format for labelled data."
+        ],
+        [
+          "HTTP",
+          "A common set of rules used to exchange web information."
+        ],
+        [
+          "Timeout",
+          "A limit on how long a program waits."
+        ],
+        [
+          "Rate limit",
+          "A rule that limits how often requests may be sent."
+        ],
+        [
+          "Environment variable",
+          "A setting stored outside a program's source code."
+        ],
+        [
+          "CVE",
+          "A public identifier for a known cybersecurity vulnerability."
+        ]
+      ],
+      "resources": [
+        [
+          "NIST National Vulnerability Database",
+          "https://nvd.nist.gov/"
+        ],
+        [
+          "NVD API documentation",
+          "https://nvd.nist.gov/developers/vulnerabilities"
+        ],
+        [
+          "Requests quickstart",
+          "https://requests.readthedocs.io/en/latest/user/quickstart/"
+        ],
+        [
+          "JSON in Python",
+          "https://docs.python.org/3/library/json.html"
+        ]
+      ],
+      "defensiveUse": "Defenders check trusted vulnerability records to understand which software may need an update."
+    },
+    {
+      "id": "logs",
+      "group": "Python for defence",
+      "title": "Lesson 4 — Read logs and spot SSH attacks",
+      "duration": "45 minutes",
+      "objectives": [
+        "Explain what a log is.",
+        "Read lines from a sample log.",
+        "Understand a few simple regular-expression patterns.",
+        "Count events with Counter.",
+        "Flag an address that succeeds after repeated failures."
+      ],
+      "analogy": "A log is like a security guard's notebook. It records what happened and when. Reading the notebook can reveal repeated suspicious events.",
+      "explanation": "A log is a record of events. A regular expression is a small text pattern used to find matching text. We will use only simple patterns: `\\d` means a digit, `+` means one or more, and parentheses capture a part we want to keep. `Counter` counts how often each value appears.",
+      "steps": [
+        {
+          "title": "Read a log line",
+          "body": "A line may say `Failed password for invalid user admin from 203.0.113.44 port 5012 ssh2`. It records a failed login and the source address."
+        },
+        {
+          "title": "Find a pattern",
+          "body": "The pattern `from (\\d+\\.\\d+\\.\\d+\\.\\d+)` finds an IPv4-looking address after the word from. The backslash gives special meaning to the next character."
+        },
+        {
+          "title": "Count events",
+          "body": "`Counter(addresses)` counts how many times each address appears. A high count can be a clue, but it is not proof of an attack."
+        },
+        {
+          "title": "Look for success after failures",
+          "body": "The full script tracks failed addresses, then checks whether one of those addresses later has a successful login. It is a learning example, not a complete SIEM."
+        }
+      ],
+      "task": "Use the embedded sample lines to count failed logins by address. The full local script reads `data/sample_ssh.log`.",
+      "starterCode": "from collections import Counter\nfailed_ips = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\n# TODO: count each address\n# TODO: print the count for 203.0.113.44\n",
+      "solution": "from collections import Counter\nfailed_ips = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\ncounts = Counter(failed_ips)\nprint(counts[\"203.0.113.44\"])",
+      "expectedOutput": "2",
+      "hints": [
+        "Counter counts repeated values.",
+        "Create it with Counter(failed_ips).",
+        "Print counts[\"203.0.113.44\"]."
+      ],
+      "commonMistakes": [
+        "A regular expression uses backslashes. In Python, raw strings such as r\"\\d+\" are easier to read.",
+        "A pattern must match the exact text shape in the log.",
+        "A high count is a signal to investigate, not proof that a person is malicious."
+      ],
+      "exercises": [
+        {
+          "level": "Easy",
+          "title": "Count failed attempts",
+          "prompt": "Use Counter to print how many times 203.0.113.44 appears.",
+          "starterCode": "from collections import Counter\nips = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\n# TODO: count and print the first address\n",
+          "solution": "from collections import Counter\nips = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\ncounts = Counter(ips)\nprint(counts[\"203.0.113.44\"])",
+          "expectedOutput": "2",
+          "hints": [
+            "Create a Counter from ips.",
+            "Use the address as a dictionary key.",
+            "print(counts[\"203.0.113.44\"])"
+          ],
+          "checks": [
+            "2"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Find an address in a line",
+          "prompt": "Use the simple pattern `from (\\d+\\.\\d+\\.\\d+\\.\\d+)` to capture the address.",
+          "starterCode": "import re\nline = \"Failed password from 203.0.113.44 port 5012\"\npattern = r\"from (TODO)\"\n# TODO: search the line and print the captured address\n",
+          "solution": "import re\nline = \"Failed password from 203.0.113.44 port 5012\"\npattern = r\"from (\\d+\\.\\d+\\.\\d+\\.\\d+)\"\nmatch = re.search(pattern, line)\nif match:\n    print(match.group(1))",
+          "expectedOutput": "203.0.113.44",
+          "hints": [
+            "\\d means one digit.",
+            "A dot in a pattern is special, so write \\. for a real dot.",
+            "Use re.search(), then match.group(1)."
+          ],
+          "checks": [
+            "203.0.113.44"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Flag a later success",
+          "prompt": "If an address has at least two failures and then appears in the success list, print REVIEW followed by the address.",
+          "starterCode": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\nsucceeded = [\"203.0.113.44\"]\ncounts = Counter(failed)\n# TODO: check the success list and failure count\n",
+          "solution": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\nsucceeded = [\"203.0.113.44\"]\ncounts = Counter(failed)\nfor ip in succeeded:\n    if counts[ip] >= 2:\n        print(\"REVIEW\", ip)",
+          "expectedOutput": "REVIEW 203.0.113.44",
+          "hints": [
+            "Loop through succeeded.",
+            "Check counts[ip] >= 2.",
+            "Print REVIEW and the IP when both conditions are true."
+          ],
+          "checks": [
+            "REVIEW 203.0.113.44"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is a log?",
+          "options": [
+            "A record of events",
+            "A type of keyboard",
+            "A secret key"
+          ],
+          "answer": 0,
+          "why": "Logs record events so people can review what happened."
+        },
+        {
+          "q": "What does `\\d` mean in our simple pattern?",
+          "options": [
+            "A digit",
+            "A website",
+            "A space"
+          ],
+          "answer": 0,
+          "why": "In regular expressions, \\d matches a digit from 0 to 9."
+        },
+        {
+          "q": "Does many failed logins prove an attack?",
+          "options": [
+            "Yes, always",
+            "No, it is a clue to investigate",
+            "It means the server is offline"
+          ],
+          "answer": 1,
+          "why": "A pattern can be suspicious, but an analyst needs context before deciding."
+        }
+      ],
+      "glossary": [
+        [
+          "Log",
+          "A record of events produced by a system or program."
+        ],
+        [
+          "Regular expression",
+          "A text pattern used to find matching text."
+        ],
+        [
+          "Counter",
+          "A Python tool that counts repeated values."
+        ],
+        [
+          "Brute force",
+          "Repeated attempts to guess a password or secret."
+        ],
+        [
+          "SSH",
+          "A protocol used to connect securely to another computer."
+        ],
+        [
+          "SIEM",
+          "A tool that collects and helps analyse security events."
+        ]
+      ],
+      "resources": [
+        [
+          "Python re documentation",
+          "https://docs.python.org/3/library/re.html"
+        ],
+        [
+          "collections.Counter documentation",
+          "https://docs.python.org/3/library/collections.html#collections.Counter"
+        ],
+        [
+          "OverTheWire Bandit",
+          "https://overthewire.org/wargames/bandit/"
+        ],
+        [
+          "TryHackMe",
+          "https://tryhackme.com/"
+        ]
+      ],
+      "defensiveUse": "Security analysts review authentication logs to spot unusual login patterns and investigate possible account compromise."
+    },
+    {
+      "id": "capstone",
+      "group": "Put it together",
+      "title": "Capstone — Build a small threat report",
+      "duration": "45 minutes",
+      "objectives": [
+        "Combine file hashes, event counts, and simple rules.",
+        "Create a readable text report.",
+        "Explain why an alert needs human review.",
+        "Run the complete local threat_report.py script."
+      ],
+      "analogy": "A threat report is like a short incident note for a team leader. It gathers the important clues in one place so the team can decide what to check next.",
+      "explanation": "A capstone is a final project that combines skills from earlier lessons. This project uses only sample information. It creates a simple report with a file hash, failed-login counts, and an alert for an address that later succeeds after repeated failures.",
+      "steps": [
+        {
+          "title": "Gather the evidence",
+          "body": "The script reads a sample log and a sample text file. It does not connect to another computer."
+        },
+        {
+          "title": "Count and compare",
+          "body": "It counts failed login events and checks whether a successful login follows repeated failures from the same example address."
+        },
+        {
+          "title": "Write a report",
+          "body": "The program prints a short report. A human should review the result before taking action."
+        }
+      ],
+      "task": "Complete the browser mini-report. Then run `python scripts/threat_report.py --log data/sample_ssh.log --file data/sample_hashes.txt` on your computer.",
+      "starterCode": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\nsucceeded = [\"203.0.113.44\"]\n# TODO: count failures\n# TODO: print a report heading\n# TODO: flag a success after two failures\n",
+      "solution": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\nsucceeded = [\"203.0.113.44\"]\ncounts = Counter(failed)\nprint(\"CYBER GEC THREAT REPORT\")\nfor ip in succeeded:\n    if counts[ip] >= 2:\n        print(\"REVIEW\", ip, \"failures:\", counts[ip])",
+      "expectedOutput": "CYBER GEC THREAT REPORT\nREVIEW 203.0.113.44 failures: 2",
+      "hints": [
+        "Use Counter(failed).",
+        "Print the report heading before the loop.",
+        "For each successful IP, check whether its failure count is at least two."
+      ],
+      "commonMistakes": [
+        "Check that the file path is correct when running the local script.",
+        "Keep the loop and if statement indented.",
+        "Treat the output as a clue. Do not block an account based only on this small classroom rule."
+      ],
+      "exercises": [
+        {
+          "level": "Easy",
+          "title": "Print a report title",
+          "prompt": "Print CYBER GEC THREAT REPORT.",
+          "starterCode": "# TODO: print the title\n",
+          "solution": "print(\"CYBER GEC THREAT REPORT\")",
+          "expectedOutput": "CYBER GEC THREAT REPORT",
+          "hints": [
+            "Use print().",
+            "Put the title in quotes.",
+            "print(\"CYBER GEC THREAT REPORT\")"
+          ],
+          "checks": [
+            "CYBER GEC THREAT REPORT"
+          ]
+        },
+        {
+          "level": "Medium",
+          "title": "Count the sample events",
+          "prompt": "Count the failed IP list and print the total number of events.",
+          "starterCode": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\n# TODO: print the total count\n",
+          "solution": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\", \"198.51.100.9\"]\ncounts = Counter(failed)\nprint(sum(counts.values()))",
+          "expectedOutput": "3",
+          "hints": [
+            "Counter stores counts for each address.",
+            "values() gives the counts.",
+            "Add them with sum(counts.values())."
+          ],
+          "checks": [
+            "3"
+          ]
+        },
+        {
+          "level": "Challenge",
+          "title": "Create the review alert",
+          "prompt": "Print REVIEW 203.0.113.44 when that address has two or more failures and a success.",
+          "starterCode": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\"]\nsucceeded = [\"203.0.113.44\"]\n# TODO: count and check the successful address\n",
+          "solution": "from collections import Counter\nfailed = [\"203.0.113.44\", \"203.0.113.44\"]\nsucceeded = [\"203.0.113.44\"]\ncounts = Counter(failed)\nfor ip in succeeded:\n    if counts[ip] >= 2:\n        print(\"REVIEW\", ip)",
+          "expectedOutput": "REVIEW 203.0.113.44",
+          "hints": [
+            "Count the failed list first.",
+            "Loop over succeeded.",
+            "Inside the loop, check counts[ip] >= 2 and print the alert."
+          ],
+          "checks": [
+            "REVIEW 203.0.113.44"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What does the capstone combine?",
+          "options": [
+            "Hashes, log counts, and simple rules",
+            "Password cracking and exploits",
+            "Network attacks"
+          ],
+          "answer": 0,
+          "why": "The capstone combines safe defensive skills from the earlier lessons."
+        },
+        {
+          "q": "What should a human do with a simple alert?",
+          "options": [
+            "Review it with context",
+            "Assume it proves an attack",
+            "Publish private user data"
+          ],
+          "answer": 0,
+          "why": "A simple rule can produce false alarms. A person must review the evidence."
+        }
+      ],
+      "glossary": [
+        [
+          "Capstone",
+          "A final project that combines skills from a course."
+        ],
+        [
+          "Threat report",
+          "A short summary of security clues that need review."
+        ],
+        [
+          "False positive",
+          "An alert that looks suspicious but is not a real threat."
+        ]
+      ],
+      "resources": [
+        [
+          "picoCTF",
+          "https://picoctf.org/"
+        ],
+        [
+          "TryHackMe learning paths",
+          "https://tryhackme.com/paths"
+        ],
+        [
+          "NIST Cybersecurity Framework",
+          "https://www.nist.gov/cyberframework"
+        ]
+      ],
+      "defensiveUse": "Defenders combine evidence from different sources into a clear report that helps a team decide what to investigate."
+    }
+  ]
+}
